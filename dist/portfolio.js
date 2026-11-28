@@ -1,3 +1,4 @@
+(()=>{const t=document.getElementById('reach-track');if(!t||t.dataset.cloned)return;t.dataset.cloned='1';[...t.children].forEach(c=>{const k=c.cloneNode(true);k.classList.add('is-clone');k.setAttribute('aria-hidden','true');k.querySelectorAll('button,a').forEach(e=>e.tabIndex=-1);t.append(k)})})();
 const projects=JSON.parse(document.getElementById('project-data').textContent);
 const dialog=document.getElementById('project-dialog'),frame=document.getElementById('dialog-image'),screen=document.querySelector('.screen'),strip=document.getElementById('filmstrip');
 let project,index=0,opener,version=0,start,navigatingProject=false;
