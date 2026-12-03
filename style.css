@@ -523,3 +523,11 @@ main .mobile-phrase{white-space:nowrap;}
  .reach-track .is-clone{display:none}
  .reach-track .work-card{scroll-snap-align:start}
 }
+/* SP: availability badge without white fill so the illustration shows through (2026-12-02) */
+@media(max-width:900px){.hero-status{background:transparent}}
+@media(max-width:900px){.hero-status>span{white-space:nowrap}}
+@media(max-width:400px){.hero-status{gap:10px;padding:10px 14px;font-size:12.5px}.hero-status-label{padding-right:10px}}
+/* PC news: date and text aligned on one line, tighter gap (2026-12-02) */
+@media(min-width:901px){.news-list li{grid-template-columns:max-content 1fr;gap:32px;align-items:center}.news-list time{line-height:1.5}}
+@media(min-width:901px){.news-list li{grid-template-columns:4.5em 1fr;gap:30px}.news-list time{white-space:nowrap}}
+@media(min-width:901px){.news-list li{gap:22px}}
