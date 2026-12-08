@@ -531,3 +531,41 @@ main .mobile-phrase{white-space:nowrap;}
 @media(min-width:901px){.news-list li{grid-template-columns:max-content 1fr;gap:32px;align-items:center}.news-list time{line-height:1.5}}
 @media(min-width:901px){.news-list li{grid-template-columns:4.5em 1fr;gap:30px}.news-list time{white-space:nowrap}}
 @media(min-width:901px){.news-list li{gap:22px}}
+/* Works: all projects in one Pinterest-style masonry (2026-12-08) */
+.works-masonry{columns:3 260px;column-gap:28px;margin-top:8px}
+.works-masonry .work-card{display:block;break-inside:avoid;margin:0 0 40px}
+.works-masonry .work-image{aspect-ratio:auto;border:1px solid #ddd}
+.works-masonry .work-image img{height:auto;display:block}
+.works-masonry .work-image.craft img,.works-masonry .work-image.sunrise img{padding:8% 6%}
+.works-masonry h3{font-size:16px;line-height:1.6;margin-top:14px}
+.works-masonry .card-meta{margin:12px 0 0}
+.works-masonry .work-purpose{font-size:14px;line-height:1.8}
+.works-masonry .case-more{display:none}
+@media(max-width:600px){
+ .works-masonry{columns:2;column-gap:14px}
+ .works-masonry .work-card{margin-bottom:26px}
+ .works-masonry h3{font-size:13.5px;margin-top:10px}
+ .works-masonry .work-purpose{display:none}
+ .works-masonry .card-meta{font-size:11px;margin-top:8px}
+ .works-masonry .category-tag{font-size:10px}
+}
+@media(max-width:430px){.hero-status{max-width:100%}.hero-status>span:not(.hero-status-label){white-space:normal;line-height:1.5}}
+/* Works masonry v2: row-wise newest→oldest, shapes by category (2026-12-08) */
+.hero-status:before{background:#4a4d4a;box-shadow:0 0 0 4px #4a4d4a1f}
+.works-masonry{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;align-items:start}
+.works-masonry.is-laid{display:flex;gap:28px;align-items:flex-start}
+.works-masonry .masonry-col{flex:1 1 0;min-width:0}
+.works-masonry .shape-tall .work-image{aspect-ratio:3/4}
+.works-masonry .shape-tall .work-image img{height:100%;object-fit:cover;object-position:top center}
+.works-masonry .shape-wide .work-image img{max-height:none}
+.works-masonry .shape-wide .work-image.ssl{aspect-ratio:1/1}
+.works-masonry .shape-wide .work-image.ssl img{height:100%;object-fit:cover;object-position:top center}
+@media(max-width:600px){.works-masonry{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.works-masonry.is-laid{gap:14px}}
+/* Works: thumbnail-only cards with rounded corners like Pinterest (2026-12-08) */
+.works-masonry .work-card h3,.works-masonry .card-meta,.works-masonry .work-purpose,.works-masonry .case-more{display:none}
+.works-masonry .work-card{margin:0 0 20px}
+.works-masonry.is-laid{gap:20px}
+.works-masonry .work-image{border:0;border-radius:16px;overflow:hidden;isolation:isolate}
+.works-masonry .category-tag{border-top-right-radius:10px}
+@media(max-width:600px){.works-masonry .work-card{margin-bottom:12px}.works-masonry.is-laid{gap:12px}.works-masonry .work-image{border-radius:12px}}
+.works-masonry .open-cue{border-radius:8px}

@@ -1,4 +1,3 @@
-(()=>{const t=document.getElementById('reach-track');if(!t||t.dataset.cloned)return;t.dataset.cloned='1';[...t.children].forEach(c=>{const k=c.cloneNode(true);k.classList.add('is-clone');k.setAttribute('aria-hidden','true');k.querySelectorAll('button,a').forEach(e=>e.tabIndex=-1);t.append(k)})})();
 const projects=JSON.parse(document.getElementById('project-data').textContent);
 const dialog=document.getElementById('project-dialog'),frame=document.getElementById('dialog-image'),screen=document.querySelector('.screen'),strip=document.getElementById('filmstrip');
 let project,index=0,opener,version=0,start,navigatingProject=false;
@@ -85,7 +84,7 @@ async function navigateProject(direction){
  dialog.classList.add('project-changing');
  await new Promise(resolve=>setTimeout(resolve,reducedMotion()?0:220));
  if(!dialog.open||closingDialogs.has(dialog)){dialog.classList.remove('project-changing');projectTransition=false;return;}
- const buttons=[...document.querySelectorAll('.work-card [data-project], #support [data-project]')].filter((b,i,all)=>all.findIndex(x=>x.dataset.project===b.dataset.project)===i);
+ const ord=b=>Number(b.closest('[data-order]')?.dataset.order??1e4);const buttons=[...document.querySelectorAll('.work-card [data-project], #support [data-project]')].sort((a,b)=>ord(a)-ord(b)).filter((b,i,all)=>all.findIndex(x=>x.dataset.project===b.dataset.project)===i);
  const current=buttons.findIndex(b=>b.dataset.project===project.id);
  if(current<0){dialog.classList.remove('project-changing');projectTransition=false;return;}
  const target=buttons[(current+direction+buttons.length)%buttons.length];
@@ -178,3 +177,10 @@ document.querySelector('.project-detail').append(consult);
 consult.addEventListener('click',event=>{event.preventDefault();dialog.close();scrollToSection(document.getElementById('contact'));});
 
 (()=>{const list=document.querySelector('.process-list');const buttons=[...document.querySelectorAll('[data-process-scroll]')];if(!list||!buttons.length)return;const update=()=>buttons.forEach(b=>b.disabled=Number(b.dataset.processScroll)<0?list.scrollLeft<=1:list.scrollLeft>=list.scrollWidth-list.clientWidth-1);buttons.forEach(b=>b.addEventListener('click',()=>list.scrollBy({left:Number(b.dataset.processScroll)*252,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})));list.addEventListener('scroll',update);window.addEventListener('resize',update);update();})();
+/* Pinterest-style layout: keep newest→oldest order left-to-right by placing each card in the shortest column */
+(()=>{const grid=document.getElementById('works-masonry');if(!grid)return;const items=[...grid.querySelectorAll(':scope .masonry-item')];items.forEach((it,i)=>it.dataset.order=i);let cols=0;
+const count=()=>matchMedia('(max-width:600px)').matches?2:3;
+const layout=(force)=>{const n=count();if(n===cols&&!force)return;cols=n;const columns=[...Array(n)].map(()=>{const c=document.createElement('div');c.className='masonry-col';return c});grid.querySelectorAll('.masonry-col').forEach(c=>c.remove());grid.classList.add('is-laid');columns.forEach(c=>grid.append(c));const h=Array(n).fill(0);
+items.forEach(it=>{let k=0;for(let i=1;i<n;i++)if(h[i]<h[k]-1)k=i;columns[k].append(it);h[k]=columns[k].offsetHeight})};
+layout(true);let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>layout(false),150)});
+items.forEach(it=>it.querySelectorAll('img').forEach(img=>{if(!img.complete)img.addEventListener('load',()=>layout(true),{once:true})}));})();
