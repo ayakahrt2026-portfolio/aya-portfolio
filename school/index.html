@@ -1,8 +1,7 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="robots" content="noindex, nofollow">
-<meta charset="UTF-8">
+<meta charset="UTF-8"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>私の学校｜Ayaの在宅オフィスで育つ、学習と実践の記録</title>
 <meta name="description" content="育成ゲームのように、毎日の学習と実践でスキルが伸びていく様子を見られる学習記録アプリ「私の学校」のデモです。コマンドを押して、Ayaの1日を体験できます。">
@@ -80,6 +79,8 @@ a{color:inherit}
 .face{width:clamp(26px,2.8cqi,38px);height:clamp(26px,2.8cqi,38px);flex:none}
 .client b{font-size:clamp(10px,.95cqi,13px);font-weight:500;display:block;line-height:1.3}
 .client i{font-style:normal;font-size:clamp(9px,.8cqi,11px);color:var(--ink-2)}
+.client .ex{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:3px}
+.client .ex li{font-size:clamp(9px,.78cqi,11px);line-height:1.4;padding:1px 6px;border:1px solid var(--line,#d8d1c6);border-radius:999px;background:#fffaf3;white-space:nowrap}
 
 /* status */
 .status{position:absolute;left:2.2%;top:17.5%;bottom:13.5%;width:27%;overflow:hidden;z-index:3;background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r);padding:12px 16px 10px;box-shadow:0 8px 20px -14px rgba(58,54,49,.5)}
@@ -236,7 +237,6 @@ html.night .foot{color:#C9C6D6}
       <button data-open="home" aria-current="true">ホーム</button>
       <button data-open="goals">目標</button>
       <button data-open="calendar">予定</button>
-      <button data-open="records">実績</button>
       <button data-open="about">このアプリ</button>
     </nav>
     <div class="datebar">
@@ -252,8 +252,7 @@ html.night .foot{color:#C9C6D6}
   <section class="status" aria-label="ステータス">
     <h2>ステータス <span>今月の成果</span></h2>
     <div class="stats" id="stats"></div>
-    <div class="rank"><b>オンライン秘書レベル</b><span class="stars" id="secLv" aria-label="5段階中1">★☆☆☆☆</span></div>
-    <p class="note">数値は学習と実践の記録から算出。デモの操作は保存されません。</p>
+    <p class="note">達成率は本人による進み具合の記録です。デモの操作は保存されません。</p>
   </section>
 
   <section class="cmds" id="cmds" aria-label="コマンド" role="toolbar"></section>
@@ -269,12 +268,11 @@ html.night .foot{color:#C9C6D6}
   <section class="panel" id="p-goals" aria-label="目標">
     <button class="close" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <h2 id="goals">目標</h2>
-    <p class="lead">最終目標から逆算して、今月・今週にやることを決めています。今月と今週の欄は、アドバイザーと相談して決めた案です。</p>
+    <p class="lead">最終目標から逆算して、今後・今週にやることを決めています。今週の欄は、アドバイザーと相談して決めた案です。</p>
     <div class="grid">
       <div class="card"><h3>最終目標</h3><p>安定した月収を確保し、在宅で受注を続けられている。春陽・陸空・紬と同じ部屋で暮らしながら、仕事が続いている状態。</p><p style="margin-top:6px"><span class="pill">達成時期：相談しながら決定</span></p></div>
-      <div class="card"><h3>今月の目標</h3><ul><li>Figmaで学習アプリの画面を1つ完成させる</li><li>Pythonの基礎（変数・条件分岐・繰り返し）を終える</li><li>縦動画を3本編集して公開</li></ul></div>
-      <div class="card adv"><h3>今週の目標 <span class="pill s">アドバイザー案</span></h3><ul><li>平日：Python 30分×5日＋Figma 2時間×5日</li><li>土日：このデモをポートフォリオに公開</li><li>疲労度が60を超えたら、休むコマンドを入れる</li></ul></div>
-      <div class="card"><h3>収益目標</h3><ul><li>まず受注件数1件（初受注）</li><li>次に継続案件1件</li><li>金額目標は初受注後に設定</li></ul></div>
+      <div class="card"><h3>今後の目標</h3><ul><li>SNS発信実践プログラムで学んだことを振り返り、30件まで継続して動画を制作・投稿し、自分のアカウントで検証を続ける</li><li>小さな案件を受注し、完走する</li><li>それぞれのフリーランス登録サイトで成果を上げる</li></ul></div>
+      <div class="card adv"><h3>今週の目標 <span class="pill s">アドバイザー案</span></h3><ul><li>2本目のリールを編集・制作する</li><li>名刺デザイン制作の完走を目指す</li><li>小さなフリーランス案件へ応募する</li></ul></div>
       <div class="card"><h3>獲得したい案件</h3><ul><li><span class="pill t">1</span> クリエイティブ</li><li><span class="pill t">2</span> SNSマーケティング</li><li><span class="pill">3</span> カスタマーサポート</li><li><span class="pill">4</span> バックオフィス</li></ul></div>
     </div>
   </section>
@@ -282,22 +280,10 @@ html.night .foot{color:#C9C6D6}
   <section class="panel" id="p-calendar" aria-label="予定">
     <button class="close" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     <h2 id="calTitle">予定</h2>
-    <p class="lead">平日は学習、休日は実践。面談や講座などの予定を載せています。</p>
+    <p class="lead">確定している予定だけを載せています。</p>
     <div class="cal" id="cal"></div>
   </section>
 
-  <section class="panel" id="p-records" aria-label="実績">
-    <button class="close" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-    <h2>実績</h2>
-    <p class="lead">★は5段階。受注可能・事前相談・強化中の区分を、★の数に置き換えています。</p>
-    <div class="grid">
-      <div class="card"><h3>案件カテゴリ</h3><ul id="catRank"></ul></div>
-      <div class="card"><h3>ツール習熟度</h3><ul id="toolRank"></ul></div>
-      <div class="card"><h3>資格</h3><ul><li>挑戦する資格を選定中 </li></ul></div>
-      <div class="card"><h3>称号</h3><ul id="titles"></ul></div>
-      <div class="card" style="grid-column:1/-1"><h3>クエスト：SNS・動画の実践プログラム（全7回）</h3><div id="quests"></div></div>
-    </div>
-  </section>
 
   <section class="panel" id="p-advice" aria-label="アドバイザー">
     <button class="close" data-close aria-label="閉じる"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6 L18 18 M18 6 L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -311,8 +297,8 @@ html.night .foot{color:#C9C6D6}
     <h2>このアプリについて</h2>
     <p class="lead">「私の学校」は、学んだことと実践したことを記録し、スキルの伸びを育成ゲームのように見える形にする学習記録アプリです。このページは、その考え方を体験できるデモです。</p>
     <div class="grid">
-      <div class="card"><h3>デモでできること</h3><ul><li>コマンドを押して、ステータスを育てる</li><li>予定・実績・目標を見る</li><li>アドバイザーに今週の集中科目を聞く</li></ul></div>
-      <div class="card"><h3>これから足す機能</h3><ul><li>Pythonでの記録の自動整理</li><li>AIによる学習アドバイス</li><li>Notion・カレンダー連携</li><li>収益・SNS投稿の記録</li></ul></div>
+      <div class="card"><h3>デモでできること</h3><ul><li>コマンドを押して、ステータスを育てる</li><li>予定・目標を見る</li><li>アドバイザーに今週の集中科目を聞く</li></ul></div>
+      <div class="card"><h3>これから足す機能</h3><ul><li>AIによる学習アドバイス</li><li>Notion・カレンダー連携</li><li>収益・SNS投稿の記録</li></ul></div>
       <div class="card"><h3>本人用アプリ</h3><p>日々の記録は本人用アプリで行っています。</p><p style="margin-top:6px"><a href="https://my-school-aya.web.app/" target="_blank" rel="noopener">本人用アプリ ↗</a></p></div>
     </div>
     <p class="note" style="margin-top:14px">使用技術：HTML / CSS / JavaScript（このデモ）、Firebase Authentication・Cloud Firestore・Hosting（本人用アプリ）。</p>
@@ -330,18 +316,15 @@ html.night .foot{color:#C9C6D6}
 const START = new Date(2026,10,1);
 const DATA = {
   stats:[
-    {k:'design',lb:'デザイン',tag:'pro',tagT:'実務',v:42},
-    {k:'python',lb:'サイト制作',tag:'learn',tagT:'制作中',v:3},
-    {k:'sns',lb:'SNS運用',tag:'learn',tagT:'学習中',v:3},
-    {k:'video',lb:'動画編集',tag:'learn',tagT:'学習中',v:3},
-    {k:'ai',lb:'AI活用',tag:'learn',tagT:'実践中',v:6},
-    {k:'orders',lb:'案件応募',tag:'pro',tagT:'応募中',v:10},
-    {k:'fatigue',lb:'疲労度',tag:'neg',tagT:'低いほど良い',v:35}
+    {k:'graphic',lb:'グラフィックデザイン',tag:'pro',tagT:'受注中',v:null},
+    {k:'logo',lb:'ロゴデザイン',tag:'pro',tagT:'達成率',v:95,u:'%'},
+    {k:'card',lb:'名刺デザイン',tag:'pro',tagT:'達成率',v:60,u:'%'},
+    {k:'insta',lb:'Instagram実践カリキュラム',tag:'learn',tagT:'達成率',v:100,u:'%'}
   ],
   clients:[
-    {n:'サロン店主',d:'予約・SNSまわりを任せたい',a:30},
-    {n:'小さなEC',d:'商品ページと問い合わせ対応',a:45},
-    {n:'教室オーナー',d:'サイト更新を手放したい',a:55}
+    {n:'HP・LP制作',d:'店舗・教室・小さな会社',a:80,ex:['HP新規制作','LP制作','HP解析','更新代行']},
+    {n:'グラフィック制作',d:'中小企業・ネットショップ',a:80,ex:['ロゴ・名刺','チラシ・バナー','資料作成']},
+    {n:'SNS運営支援',d:'店舗・小さなお店',a:80,ex:['アカウント設計','リール動画制作','投稿画像制作']}
   ],
   quests:[['SNS設計図をつくる','done'],['投稿企画を立てる','now'],['縦動画をカット編集する','now'],['字幕とテロップ','todo'],['リールを公開する','todo'],['数値を振り返る','todo'],['改善して再投稿','todo']]
 };
@@ -358,8 +341,7 @@ const CMDS=[
  {id:'job',t:'案件をこなす',g:'work',d:'受けた仕事を納品する',fx:{design:2,sns:1,fatigue:9},cl:5,m:'丁寧に納品した。信頼が積み上がっていく。'},
  {id:'ai',t:'AIに相談',g:'work',d:'今週の集中科目を聞く',fx:{ai:2},panel:'advice',m:'アドバイザーに今週の作戦を聞いた。'},
  {id:'rest',t:'休む',g:'care',d:'ひと休みして疲労を回復',fx:{fatigue:-15},rest:true,m:'ひと休みして、疲れがとれた。'},
- {id:'cal',t:'予定を見る',g:'care',d:'今月のカレンダーを開く',panel:'calendar',m:'今月の予定を確認した。'},
- {id:'rec',t:'実績を見る',g:'care',d:'★ランク・称号・クエスト',panel:'records',m:'これまでの実績をふりかえった。'}
+ {id:'cal',t:'予定を見る',g:'care',d:'今月のカレンダーを開く',panel:'calendar',m:'今月の予定を確認した。'}
 ];
 const ICONS={
  study:'<path d="M12 40 V14 q12 -6 20 2 q8 -8 20 -2 V40 q-12 -6 -20 2 q-8 -8 -20 -2Z M32 16 V42"/>',
@@ -374,7 +356,7 @@ const ICONS={
 };
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const state=JSON.parse(JSON.stringify(DATA));
-const st=k=>state.stats.find(s=>s.k===k);
+const st=k=>state.stats.find(s=>s.k===k)||{v:0};
 let sel=0;
 
 
@@ -390,27 +372,23 @@ function renderDate(){
 }
 function stars(n){n=Math.max(0,Math.min(5,n));return '★'.repeat(n)+'☆'.repeat(5-n)}
 function renderStats(){
-  $('#stats').innerHTML=state.stats.map(s=>`<div class="stat ${s.k==='fatigue'?'fatigue':''}" id="s-${s.k}"><span class="lb">${s.lb}<span class="tag ${s.tag}">${s.tagT}</span></span><span class="v">${s.v}</span></div>`).join('');
-  const skill=['design','python','sns','video','ai'].reduce((a,k)=>a+st(k).v,0);
-  const lv=Math.min(5,1+Math.floor(skill/150));
-  $('#secLv').textContent=stars(lv);$('#secLv').setAttribute('aria-label',`5段階中${lv}`);
+  $('#stats').innerHTML=state.stats.map(s=>`<div class="stat ${s.k==='fatigue'?'fatigue':''}" id="s-${s.k}"><span class="lb">${s.lb}<span class="tag ${s.tag}">${s.tagT}</span></span><span class="v">${s.v==null?'':s.v+(s.u||'')}</span></div>`).join('');
 }
 function face(a){const m=a<40?'M12 25 h12':a<70?'M12 23 q6 4 12 0':'M11 22 q7 8 14 0';const c=a<40?'#E2E6EC':a<70?'#E3EADC':'#F3E0D5';return `<svg class="face" viewBox="0 0 36 36" aria-hidden="true"><g><circle cx="18" cy="18" r="15" fill="${c}" stroke="#6B635A" stroke-width="1.2"/><circle cx="13" cy="15" r="1.3" fill="#6B635A"/><circle cx="23" cy="15" r="1.3" fill="#6B635A"/><path d="${m}" fill="none" stroke="#6B635A" stroke-width="1.4" stroke-linecap="round"/></g></svg>`}
-function renderClients(){$('#clientList').innerHTML=state.clients.map(c=>`<div class="client">${face(c.a)}<div><b>${c.n}</b><i>相性 ${c.a}</i></div></div>`).join('')}
+function renderClients(){$('#clientList').innerHTML=state.clients.map(c=>`<div class="client">${face(c.a)}<div><b>${c.n}</b><ul class="ex">${c.ex.map(x=>`<li>${x}</li>`).join('')}</ul></div></div>`).join('')}
 function renderCmds(){
   $('#cmds').innerHTML=CMDS.map((c,i)=>`<button class="cmd ${c.g} ${i===sel?'sel':''}" data-i="${i}" aria-label="${c.t}：${c.d}" title="${c.d}"><svg viewBox="0 0 64 56" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[c.id]}</g></svg><span>${c.t}</span></button>`).join('')+
   `<div class="legend"><span><i style="background:var(--sage)"></i>学ぶ</span><span><i style="background:var(--terra)"></i>働く</span><span><i style="background:var(--slate)"></i>整える</span></div>`;
   $$('.cmd').forEach(b=>{b.addEventListener('click',()=>{sel=+b.dataset.i;run(CMDS[sel],b)});b.addEventListener('mouseenter',()=>{sel=+b.dataset.i;hi()});b.addEventListener('focus',()=>{sel=+b.dataset.i;hi()})});
 }
 function hi(){$$('.cmd').forEach((b,i)=>b.classList.toggle('sel',i===sel));$('#msg').textContent=`${CMDS[sel].t}：${CMDS[sel].d}`}
-function bump(k,d){const s=st(k);if(!s)return;s.v=Math.max(0,s.v+d);const el=$('#s-'+k);if(!el)return;el.querySelector('.v').textContent=s.v;const p=document.createElement('span');p.className='plus'+(d<0?' minus':'');p.textContent=(d>0?'+':'')+d;el.appendChild(p);setTimeout(()=>p.remove(),1100)}
+function bump(k,d){const s=state.stats.find(x=>x.k===k);if(!s||s.v==null)return;s.v=Math.max(0,s.v+d);const el=$('#s-'+k);if(!el)return;el.querySelector('.v').textContent=s.v;const p=document.createElement('span');p.className='plus'+(d<0?' minus':'');p.textContent=(d>0?'+':'')+d;el.appendChild(p);setTimeout(()=>p.remove(),1100)}
 function run(c,btn){
   btn=btn||$$('.cmd')[CMDS.indexOf(c)];btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
   if(c.fx){
     if(c.fx.fatigue>0&&st('fatigue').v>=90){$('#msg').textContent='疲れがたまっています。休むを選びましょう。';return}
     Object.entries(c.fx).forEach(([k,d])=>bump(k,d));
   }
-  if(c.cl){const t=state.clients.reduce((a,b)=>a.a<b.a?a:b);t.a=Math.min(100,t.a+c.cl);renderClients()}
   if(c.ord&&Math.random()<.35)bump('orders',1);
   if(c.rest){const t=$('#toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
   setTimeout(()=>{renderStats()},1150);
@@ -426,6 +404,7 @@ function open(id){
 }
 function renderAdvice(){
   const sk=state.stats.filter(s=>['design','python','sns','video','ai'].includes(s.k));
+  if(!sk.length)return;
   const hiS=sk.reduce((a,b)=>a.v>b.v?a:b),loS=sk.reduce((a,b)=>a.v<b.v?a:b),f=st('fatigue').v;
   const now=new Date(),wk=Math.ceil(now.getDate()/7);
   $('#adviceBody').innerHTML=`
@@ -437,21 +416,13 @@ function renderAdvice(){
 function renderCal(){
   const now=new Date(),y=now.getFullYear(),m=now.getMonth(),first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();
   $('#calTitle').textContent=`予定（${y}年${m+1}月）`;
-  const EV={1:['学習開始','s'],8:['無料相談会','t'],15:['キャリアアップ基礎講座','s'],22:['デモページ公開','t'],29:['オンライン面談','t']};
+  const EV={'2026-12-28':['学習会参加','s'],'2026-12-29':['学習会参加','s']};
   let h='日月火水木金土'.split('').map((d,i)=>`<div class="h ${i===0?'su':i===6?'sa':''}">${d}</div>`).join('');
   for(let i=0;i<first;i++)h+='<div class="pad"></div>';
-  for(let d=1;d<=last;d++){const dw=(first+d-1)%7,e=EV[d],we=dw===0||dw===6;
+  for(let d=1;d<=last;d++){const dw=(first+d-1)%7,e=EV[ymd(new Date(y,m,d))],we=dw===0||dw===6;
     const hol=HOLIDAYS[ymd(new Date(y,m,d))];
-    h+=`<div class="${d===now.getDate()?'today':''}"><span style="color:${dw===0||hol!==undefined?'var(--sun)':dw===6?'var(--sat)':'#1E1C1A'}">${d}</span>${hol?`<span class="ev" style="color:var(--sun)">${hol}</span>`:''}${e?`<span class="ev pill ${e[1]}">${e[0]}</span>`:`<span class="ev plain">${we?'実践':'学習'}</span>`}</div>`}
+    h+=`<div class="${d===now.getDate()?'today':''}"><span style="color:${dw===0||hol!==undefined?'var(--sun)':dw===6?'var(--sat)':'#1E1C1A'}">${d}</span>${hol?`<span class="ev" style="color:var(--sun)">${hol}</span>`:''}${e?`<span class="ev pill ${e[1]}">${e[0]}</span>`:''}</div>`}
   $('#cal').innerHTML=h;
-}
-function renderRecords(){
-  const cats=[['クリエイティブ',3],['SNSマーケティング',2],['カスタマーサポート',4],['バックオフィス',3]];
-  $('#catRank').innerHTML=cats.map(c=>`<li>${c[0]} <span class="stars" style="float:right">${stars(c[1])}</span></li>`).join('');
-  const tools=[['Photoshop',3],['Illustrator',3],['Figma',2],['Canva',2],['Codex / Claude',3]];
-  $('#toolRank').innerHTML=tools.map(c=>`<li>${c[0]} <span class="stars" style="float:right">${stars(c[1])}</span></li>`).join('');
-  $('#titles').innerHTML=['学習スタート','はじめての提出（SNS設計図）','<span style="color:var(--ink-2)">？？？（初受注で解放）</span>'].map(t=>`<li>${t}</li>`).join('');
-  $('#quests').innerHTML=state.quests.map((q,i)=>`<div class="quest ${q[1]}"><span class="chk">${q[1]==='done'?'✓':''}</span><span>第${i+1}回 ${q[0]}</span><span class="pill ${q[1]==='done'?'s':q[1]==='now'?'t':''}" style="margin-left:auto">${q[1]==='done'?'提出済み':q[1]==='now'?'取り組み中':'これから'}</span></div>`).join('');
 }
 
 $$('[data-open]').forEach(b=>b.addEventListener('click',()=>open(b.dataset.open)));
@@ -463,7 +434,7 @@ document.addEventListener('keydown',e=>{
   if(mv!==undefined&&document.activeElement.closest('#cmds,body')){e.preventDefault();sel=(sel+mv+CMDS.length)%CMDS.length;$$('.cmd')[sel].focus();hi();}
   if(e.key==='Enter'&&document.activeElement.classList.contains('cmd')){e.preventDefault();run(CMDS[sel])}
 });
-renderDate();renderStats();renderClients();renderCmds();renderCal();renderRecords();
+renderDate();renderStats();renderClients();renderCmds();renderCal();
 setInterval(renderDate,60000);
 if('IntersectionObserver' in window){const fab=$('.fab');new IntersectionObserver(es=>es.forEach(e=>fab.classList.toggle('hide',e.isIntersecting&&innerWidth<=820)),{rootMargin:`-${Math.max(0,innerHeight-90)}px 0px 0px 0px`}).observe($('#cmds'))}
 addEventListener('load',()=>setTimeout(()=>$('#loading').classList.add('hide'),700));
