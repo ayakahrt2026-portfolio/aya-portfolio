@@ -573,3 +573,30 @@ main .mobile-phrase{white-space:nowrap;}
 /* 4 platforms after removing CrowdWorks (2026-12-20) */
 .contact-platforms{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:600px){.contact-platforms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 私の学校: self-made Instagram reel (2026-12-27) */
+.school-reel{display:grid;grid-template-columns:220px 1fr;gap:32px;align-items:start;margin:8px 0 36px;padding:28px;border:1px solid var(--line);background:#fff}
+.school-reel-thumb{display:block;border-radius:14px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.school-reel-thumb img{display:block;width:100%;height:auto}
+.school-reel-thumb:hover,.school-reel-thumb:focus-visible{transform:translateY(-3px);box-shadow:0 10px 24px #0000001f}
+.school-reel-body h4{font-size:18px;line-height:1.6;margin:6px 0 16px}
+.school-reel-points{margin:0 0 20px;border-top:1px solid var(--line)}
+.school-reel-points>div{display:grid;grid-template-columns:8.5em 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.school-reel-points dt{font-size:13px;color:var(--sage);font-weight:500;line-height:1.8}
+.school-reel-points dd{margin:0;font-size:14px;line-height:1.8}
+.school-reel .button-reel{margin-top:0}
+@media(max-width:700px){
+ .school-reel{grid-template-columns:1fr;gap:20px;padding:20px}
+ .school-reel-thumb{width:min(240px,70%);margin-inline:auto}
+ .school-reel-points>div{grid-template-columns:1fr;gap:2px}
+ .school-reel .button-reel{width:100%;justify-content:center}
+}
+/* reel block adapts to the width of its own column */
+.school-reel-wrap{container-type:inline-size}
+.school-reel-points>div{grid-template-columns:1fr;gap:2px}
+.school-reel{grid-template-columns:190px 1fr;gap:28px}
+@container (max-width:600px){
+ .school-reel{grid-template-columns:1fr;gap:20px;padding:20px}
+ .school-reel-thumb{width:min(240px,75%);margin-inline:auto}
+ .school-reel .button-reel{width:100%;justify-content:center}
+}
