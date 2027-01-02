@@ -600,3 +600,9 @@ main .mobile-phrase{white-space:nowrap;}
  .school-reel-thumb{width:min(240px,75%);margin-inline:auto}
  .school-reel .button-reel{width:100%;justify-content:center}
 }
+
+/* reel: insight results (2027-01-02) */
+.school-reel-result{margin:0 0 14px;font-size:14px;color:var(--muted,#6b6f69)}
+.school-reel-result b{font:400 34px/1.1 var(--serif,serif);color:var(--sage);margin-right:4px}
+.school-reel-note{font-size:12px;color:var(--muted,#6b6f69);margin:-8px 0 18px}
+.school-reel-lead{font-size:14px;line-height:1.8;margin:-6px 0 16px}
